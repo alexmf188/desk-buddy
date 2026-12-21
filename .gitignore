@@ -1,0 +1,11 @@
+/.agents/
+/.codex/
+/.impeccable/
+/portfolio-web/
+/site/
+/*.zip
+/*.tar
+/PRODUCT.md
+/DESIGN.md
+node_modules/
+.env*

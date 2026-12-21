@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Buddy · Temporizador de concentración</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="buddy.js"></script>
+<header>
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="6" width="38" height="29" rx="11" fill="currentColor"/><path stroke="white" stroke-linecap="round" stroke-width="4" d="M14 17v6m12-6v6"/></svg>Desk Buddy</h1>
+<button id="sound" aria-label="Sonido" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Sonido</span><i></i></button>
+</header>
+<main data-state="idle">
+<div class="device">
+<div class="antenna"></div><div class="foot"></div><div class="foot right"></div>
+<div class="shell">
+<div class="bezel">
+<div class="screen">
+<svg viewBox="0 0 300 160" aria-hidden="true">
+<g id="face">
+<g id="eyes">
+<path class="idle" d="M88 60v28M212 60v28"/>
+<path class="focus" d="m73 73 29 6m96 0 29-6"/>
+<path class="happy" d="M70 81q17-37 34 0m92 0q17-37 34 0"/>
+</g>
+<path class="idle mouth" d="M135 94q15 19 30 0"/>
+<path class="focus mouth" d="M140 98h20"/>
+<path class="happy mouth" d="M130 94q20 34 40 0z"/>
+<path class="cheeks" d="M61 102h16m146 0h16"/>
+</g></svg>
+</div></div>
+<div class="panel"><div class="vents"></div><span class="led"></span><button id="pet" aria-label="Saludar a Buddy" title="Saludar a Buddy"></button></div>
+</div></div>
+<div id="status" role="status">Listo para empezar</div>
+<div class="timer">
+<button id="minus" aria-label="Restar un minuto"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<time role="timer">25:00</time>
+<button id="plus" aria-label="Sumar un minuto"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<div class="actions">
+<button id="start"><svg viewBox="0 0 24 24"><path class="play" fill="currentColor" d="M6 4v16l13-8z"/><path class="pause" stroke-width="4" d="M8 5v14m8-14v14"/></svg><span>Iniciar concentración</span></button>
+<button id="reset" title="Reiniciar" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
+</div>
+<button id="demo"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Prueba rápida · 10 s</button>
+</main>
+</html>
