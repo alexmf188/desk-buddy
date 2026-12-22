@@ -4,7 +4,28 @@ Un compañero de escritorio virtual que sigue el cursor, parpadea y cambia de ex
 
 [Probar la demo](https://desk-buddy.alexmf188.chatgpt.site/)
 
-![Desk Buddy con el temporizador listo para una sesión de 25 minutos](preview.png)
+![Ejemplo de Buddy con el modelo Brote, la insignia de corazón y el panel de evolución](preview.png)
+
+## Evolución y logros · v2.0
+
+Abre el botón de nivel sobre Buddy. Cada minuto de concentración de una sesión completada aporta **1 XP**. Se aprovecha el historial de la v1.3 que se conserve en el mismo navegador y dirección. Reiniciar antes de terminar, descansar o usar la prueba rápida no da puntos.
+
+| Nivel | Modelo | XP acumulados |
+|---|---|---:|
+| 1 | Clásico | 0 |
+| 2 | Brote | 25 |
+| 3 | Felino | 100 |
+| 4 | Real | 300 |
+
+Buddy adopta el modelo más reciente al subir de nivel. Puedes elegir otro que hayas desbloqueado y volver a elegir el más reciente para recuperar la evolución automática.
+
+Una sesión, 60 minutos acumulados, tres días consecutivos y 20 sesiones desbloquean cuatro insignias que puedes colocar en la carcasa. La racha sigue activa durante el día siguiente a la última sesión. Si se interrumpe, mantienes las insignias, el récord y el nivel.
+
+## Instalar y usar sin conexión
+
+Abre la [demo HTTPS](https://desk-buddy.alexmf188.chatgpt.site/) y busca **Aplicación** al final de **Configuración**. Pulsa **Instalar Desk Buddy** cuando el navegador lo ofrezca. En iPhone o iPad, abre la demo en Safari y elige **Compartir → Añadir a pantalla de inicio**.
+
+Espera a que aparezca «Listo para usar sin conexión» antes de desconectarte. La aplicación guarda sus archivos en la caché del navegador. Las sesiones y tareas se guardan en localStorage, sin sincronización entre dispositivos. Borrar los datos del sitio elimina el progreso.
 
 ## Cómo probarlo
 
@@ -25,7 +46,7 @@ Pulsa **Prueba rápida** para ver un ciclo de diez segundos sin alterar el progr
 
 ## Ejecución local
 
-Descarga el repositorio y abre `index.html` en un navegador moderno. La demo funciona sin instalar dependencias, sin conexión a internet y sin una placa física.
+Descarga el repositorio y abre `index.html` para usar el temporizador sin instalar dependencias. Para probar la instalación y la caché local, sirve la carpeta en localhost, por ejemplo con `python -m http.server 8000 --bind 127.0.0.1`, y abre [localhost:8000](http://localhost:8000/). Al publicar cambios, actualiza la versión de la caché en `sw.js`.
 
 ## Implementación
 

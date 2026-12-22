@@ -13,7 +13,7 @@ const palettes = {
   eyeColor: {Menta:'#92ffed', Celeste:'#86cdff', Rosa:'#ffacd8', Ámbar:'#ffda86'}
 };
 const defaults = {work:25, short:5, long:15, auto:true, dark:false, sound:false, alerts:false,
-  nickname:'', shellColor:'Marfil', eyeColor:'Menta'};
+  nickname:'', shellColor:'Marfil', eyeColor:'Menta', model:'auto', badge:''};
 let prefs = {...defaults};
 let timer = {phase:'work', state:'idle', remaining:1500000, deadline:0, completed:0};
 let audio, reaction, reactionTimeout;
@@ -142,6 +142,7 @@ function tick() {
   }
   // Anchor the break to the original deadline, even after a suspended tab.
   const finished = timer.phase;
+  const previousLevel = finished === 'work' ? progressData().level : null;
   if (finished === 'work') {
     recordSession(timer.deadline);
     timer.completed++;
@@ -161,8 +162,10 @@ function tick() {
   if (finished !== 'demo') notifyPhase(finished);
   if (resting()) {
     react('happy',1800);
-    if (timer.state === 'running') get('status').textContent = timer.phase === 'long'
-      ? '¡Cuatro sesiones! Te mereces una pausa.' : '¡Buen trabajo! Toca descansar.';
+    const level = progressData().level;
+    get('status').textContent = level > previousLevel
+      ? '¡Nivel '+(level+1)+'! Nuevo modelo: '+models[level].name
+      : '¡Buen trabajo! +'+timer.minutes+' XP';
   }
   chime([523,659,784,1047]);
 }
@@ -184,6 +187,8 @@ document.addEventListener('visibilitychange',tick);
 
 function personalize() {
   root.classList.toggle('dark',prefs.dark);
+  document.querySelector('meta[name=theme-color]').content = prefs.dark ? '#1c192d' : '#efeaff';
+  get('growthTitle').textContent = 'Evolución de '+buddy();
   const shell = palettes.shellColor[prefs.shellColor];
   root.style.setProperty('--shell',shell);
   root.style.setProperty('--shell-light','color-mix(in srgb,'+shell+' 54%,white)');

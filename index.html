@@ -2,10 +2,17 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efeaff">
+<meta name="description" content="Concentra tu atención, organiza tus tareas y haz evolucionar a Buddy con cada Pomodoro.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Desk Buddy · Temporizador de concentración</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="buddy.js"></script>
+<script defer src="growth.js"></script>
 <script defer src="productivity.js"></script>
+<script defer src="install.js"></script>
 <header>
 <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="6" width="38" height="29" rx="11" fill="currentColor"/><path stroke="white" stroke-linecap="round" stroke-width="4" d="M14 17v6m12-6v6"/></svg>Desk Buddy</h1>
 <div class="tools">
@@ -60,10 +67,35 @@
   <div class="row">Carcasa<div role="group" aria-label="Color de carcasa" id="shellColor"></div></div>
   <div class="row">Ojos<div role="group" aria-label="Color de ojos" id="eyeColor"></div></div>
   <p id="saved" role="status">Los cambios se guardan en este navegador.</p>
+  <h3>Aplicación</h3>
+  <button id="install" hidden>Instalar Desk Buddy</button>
+  <p id="installHelp"></p>
+  <p id="offline" role="status"></p>
 </section>
 </header>
 <main data-state="idle">
+<button id="level" popovertarget="growth" aria-label="Evolución de Buddy">
+  <svg viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1z"/></svg>
+  <span id="levelText">Nivel 1</span><span id="points">0 XP</span>
+  <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<section popover id="growth" aria-labelledby="growthTitle">
+  <div class="row"><h2 id="growthTitle">Evolución de Buddy</h2>
+    <button popovertarget="growth" popovertargetaction="hide" aria-label="Cerrar evolución"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="row"><strong id="stage"></strong><span id="totalXP"></span></div>
+  <progress id="xp" aria-label="Progreso de nivel"></progress>
+  <p id="nextLevel"></p>
+  <p>Ganas 1 XP por minuto de concentración al completar una sesión.</p>
+  <div class="row" id="streaks"><span id="streak"></span><span id="record"></span></div>
+  <h3>Modelos</h3>
+  <div id="models" role="group" aria-label="Modelo de Buddy"></div>
+  <h3>Logros y accesorios</h3>
+  <p>Elige una insignia para colocarla en la carcasa. Vuelve a pulsarla para quitarla.</p>
+  <div id="badges"></div>
+</section>
 <div class="device">
+<div id="evolution" aria-hidden="true"></div>
 <button class="antenna" id="antenna" aria-label="Tocar antena" title="Tocar antena"></button><div class="foot"></div><div class="foot right"></div>
 <div class="shell">
 <div class="bezel">
@@ -90,7 +122,7 @@
 <path class="cheeks" d="M61 102h16m146 0h16"/>
 </g></svg>
 </button></div>
-<div class="panel"><div class="vents"></div><span class="led"></span><button id="pet" aria-label="Saludar a Buddy" title="Saludar a Buddy"></button></div>
+<div class="panel"><div class="vents"></div><span id="pin" aria-hidden="true"></span><span class="led"></span><button id="pet" aria-label="Saludar a Buddy" title="Saludar a Buddy"></button></div>
 </div></div>
 <div id="status" role="status">Listo para empezar</div>
 <div id="cycle" role="img"><i></i><i></i><i></i><i></i></div>

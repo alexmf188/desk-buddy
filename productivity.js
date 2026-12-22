@@ -26,6 +26,7 @@ function recordSession(end) {
   const key = dayKey(new Date(end));
   const day = activity.days[key] ??= {minutes:0,sessions:0};
   const minutes = validMinutes(timer.minutes) ? timer.minutes : prefs.work;
+  timer.minutes = minutes;
   day.minutes += minutes;
   day.sessions++;
   const task = taskById(timer.taskId);
@@ -156,11 +157,13 @@ get('addTask').onsubmit = event => {
 function renderActivity() {
   showTasks();
   showStats();
+  showGrowth();
 }
 get('stats').ontoggle = event => { if (event.newState === 'open') showStats(); };
 setInterval(() => {
   const stats = get('stats');
   if (stats.matches(':popover-open') && stats.dataset.day !== dayKey(new Date(Date.now()))) showStats();
+  if (get('growth').matches(':popover-open') && get('growth').dataset.day !== dayKey(new Date(Date.now()))) showGrowth();
 }, 10000);
 
 const alerts = get('alerts');
