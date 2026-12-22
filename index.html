@@ -8,29 +8,62 @@
 <header>
 <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="6" width="38" height="29" rx="11" fill="currentColor"/><path stroke="white" stroke-linecap="round" stroke-width="4" d="M14 17v6m12-6v6"/></svg>Desk Buddy</h1>
 <button id="sound" aria-label="Sonido" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Sonido</span><i></i></button>
+<button id="options" popovertarget="settings" aria-label="Configuración" title="Configuración">
+  <svg viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+</button>
+<section popover id="settings" aria-labelledby="heading">
+  <div class="row"><h2 id="heading">Configuración</h2>
+    <button popovertarget="settings" popovertargetaction="hide" aria-label="Cerrar configuración"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <label class="row">Modo oscuro<input type="checkbox" role="switch" id="dark"></label>
+  <h3>Pomodoro</h3>
+  <p>Un descanso largo cada cuatro sesiones.</p>
+  <div class="durations">
+    <label>Enfoque<input type="number" min="1" max="99" id="work" aria-label="Concentración en minutos"></label>
+    <label>Descanso<input type="number" min="1" max="99" id="short" aria-label="Descanso corto en minutos"></label>
+    <label>Largo<input type="number" min="1" max="99" id="long" aria-label="Descanso largo en minutos"></label>
+  </div>
+  <p id="hint">De 1 a 99 minutos.</p>
+  <label class="row">Descansos automáticos<input type="checkbox" role="switch" id="auto"></label>
+  <h3>Tu compañero</h3>
+  <label class="row">Nombre<input id="nickname" maxlength="16" placeholder="Buddy" autocomplete="off"></label>
+  <div class="row">Carcasa<div role="group" aria-label="Color de carcasa" id="shellColor"></div></div>
+  <div class="row">Ojos<div role="group" aria-label="Color de ojos" id="eyeColor"></div></div>
+  <p id="saved" role="status">Los cambios se guardan en este navegador.</p>
+</section>
 </header>
 <main data-state="idle">
 <div class="device">
-<div class="antenna"></div><div class="foot"></div><div class="foot right"></div>
+<button class="antenna" id="antenna" aria-label="Tocar antena" title="Tocar antena"></button><div class="foot"></div><div class="foot right"></div>
 <div class="shell">
 <div class="bezel">
-<div class="screen">
+<button class="screen" id="screen" aria-label="Acariciar a Buddy" title="Acariciar a Buddy">
 <svg viewBox="0 0 300 160" aria-hidden="true">
+<path class="spark" d="M37 33v24m-12-12h24m211 49v24m-12-12h24M218 16v14m-7-7h14"/>
 <g id="face">
 <g id="eyes">
 <path class="idle" d="M88 60v28M212 60v28"/>
 <path class="focus" d="m73 73 29 6m96 0 29-6"/>
 <path class="happy" d="M70 81q17-37 34 0m92 0q17-37 34 0"/>
+<path class="sleep" d="M68 73q19 19 38 0m88 0q19 19 38 0"/>
+<path class="tired" d="M71 79h34m90 0h34"/>
+<g class="surprise"><circle cx="88" cy="70" r="16"/><circle cx="212" cy="70" r="16"/></g>
+<path class="love" d="M88 94 65 71C48 50 77 39 88 58 99 39 128 50 111 71ZM212 94 189 71C172 50 201 39 212 58 223 39 252 50 235 71Z"/>
 </g>
 <path class="idle mouth" d="M135 94q15 19 30 0"/>
 <path class="focus mouth" d="M140 98h20"/>
 <path class="happy mouth" d="M130 94q20 34 40 0z"/>
+<path class="love mouth" d="M135 94q15 19 30 0"/>
+<path class="tired mouth" d="M139 101q11-9 22 0"/>
+<circle class="surprise mouth" cx="150" cy="101" r="9"/>
+<path class="sleep mouth" d="M141 98q9 7 18 0"/>
 <path class="cheeks" d="M61 102h16m146 0h16"/>
 </g></svg>
-</div></div>
+</button></div>
 <div class="panel"><div class="vents"></div><span class="led"></span><button id="pet" aria-label="Saludar a Buddy" title="Saludar a Buddy"></button></div>
 </div></div>
 <div id="status" role="status">Listo para empezar</div>
+<div id="cycle" role="img"><i></i><i></i><i></i><i></i></div>
 <div class="timer">
 <button id="minus" aria-label="Restar un minuto"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 <time role="timer">25:00</time>
@@ -41,5 +74,6 @@
 <button id="reset" title="Reiniciar" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
 </div>
 <button id="demo"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>Prueba rápida · 10 s</button>
+<button id="skip" hidden>Omitir descanso</button>
 </main>
 </html>

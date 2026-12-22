@@ -8,9 +8,14 @@ Un compañero de escritorio virtual que sigue el cursor, parpadea y cambia de ex
 
 ## Cómo probarlo
 
-Pulsa **Prueba rápida** para ver las tres expresiones en diez segundos. Para una sesión completa, ajusta la duración con los botones − y + y pulsa **Iniciar concentración**. El temporizador empieza en 25 minutos y admite sesiones de 1 a 99 minutos.
+Pulsa **Prueba rápida** para ver un ciclo de diez segundos sin alterar el progreso. Para una sesión completa, ajusta la duración con − y + y pulsa **Iniciar concentración**.
 
-Puedes pausar, continuar o reiniciar la sesión. Activa **Sonido** para escuchar los avisos o pulsa el botón naranja del dispositivo para saludar a Buddy.
+## Pomodoro y personalización
+
+- Cada sesión dura 25 minutos y da paso a un descanso automático de 5 minutos. Cada cuatro sesiones, el descanso dura 15 minutos. Los puntos bajo Buddy indican el progreso del ciclo.
+- En **Configuración**, junto a **Sonido**, puedes cambiar las tres duraciones de 1 a 99 minutos y desactivar el inicio automático de los descansos. El siguiente bloque de concentración siempre empieza cuando tú decides.
+- Activa el modo oscuro, elige el color de la carcasa y de los ojos y ponle nombre a tu compañero. Toca la pantalla, la antena o el botón naranja para descubrir sus reacciones.
+- Los ajustes y el progreso se guardan en este navegador mediante localStorage. La cuenta atrás continúa al cerrar la pestaña, salvo si la dejas en pausa. Los avisos de sonido requieren que la página esté abierta y que el navegador permita reproducir audio.
 
 ## Ejecución local
 

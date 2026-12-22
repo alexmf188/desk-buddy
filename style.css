@@ -25,18 +25,18 @@ main{display:flex;align-items:center;flex-direction:column;justify-content:cente
 .antenna:before{content:'';position:absolute;width:3.75em;height:3.75em;left:-1.2em;top:-1em;border-radius:50%;background:radial-gradient(circle at 34% 23%,#fff5cd,#ffaf68 21%,#ff743e 60%,#bb452e 90%);box-shadow:inset -.3em -.2em .5em #98314b55}
 .foot{position:absolute;bottom:.4em;left:5em;width:7em;height:4.5em;border-radius:1.4em;background:linear-gradient(90deg,#645877,#958ba4,#574664);box-shadow:0 .4em .7em #45275577}
 .right{left:auto;right:5em}
-.shell{position:absolute;inset:5.5em 0 2em;border-radius:6em;background:linear-gradient(145deg,#fffdfa 23%,#f7f2ef 66%,#e3deea);box-shadow:inset .25em .35em .4em white,inset 0 -.5em .35em #aca1bb,inset -.6em -1em 1em #c4b8ce,inset .4em -.8em 1em #ded6e1,1em 2em 3em #5c418326}
+.shell{position:absolute;inset:5.5em 0 2em;border-radius:6em;background:linear-gradient(145deg,var(--shell-light) 23%,var(--shell) 66%,var(--shell-edge));box-shadow:inset .25em .35em .4em white,inset 0 -.5em .35em #aca1bb,inset -.6em -1em 1em #c4b8ce,inset .4em -.8em 1em #ded6e1,1em 2em 3em #5c418326}
 .bezel{position:absolute;inset:2em 2em 5.9em;border-radius:4.6em;background:linear-gradient(150deg,#b3a9bc,#fff 68%);padding:.45em;box-shadow:0 .18em .2em white}
 .screen{height:100%;border-radius:4.2em;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#273043,#181926 78%);box-shadow:inset 0 .45em .5em #060411,inset 0 -.3em .4em #555267,inset 0 0 0 .5em #181821;position:relative}
 .screen:after{content:'';position:absolute;inset:.65em;border-radius:3.8em;background:linear-gradient(150deg,#ffffff33,transparent 36%);pointer-events:none}
-.screen svg{width:100%;height:100%;stroke:#92ffed;stroke-width:20;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 6px #46ffdb77)}
+.screen svg{width:100%;height:100%;stroke:var(--eye);stroke-width:20;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--eye) 48%,transparent))}
 #face{transition:transform .18s ease-out}
 #eyes{transform-origin:50% 46%;animation:blink 4.7s infinite}
 @keyframes blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.07)}}
 .mouth{stroke-width:8;stroke-linejoin:round}
 .cheeks{stroke:#ff99ad;stroke-width:10}
-.focus,.happy,[data-state=running] .idle,[data-state=running] .cheeks,[data-state=done] .idle,main.greet .idle,main.greet .focus{display:none}
-[data-state=running] .focus,[data-state=done] .happy,main.greet .happy,main.greet .cheeks{display:block}
+
+
 .panel{position:absolute;bottom:2.1em;left:5em;right:4.6em;height:3em;gap:1.5em}
 .vents{width:.65em;height:2em;border-radius:1em;background:#80798a;box-shadow:1.3em 0 #80798a,2.6em 0 #80798a,3.9em 0 #80798a,5.2em 0 #80798a;transform:skew(-10deg);margin-right:auto}
 .led{width:.9em;height:.9em;border-radius:100%;background:#58d4ae;box-shadow:inset 0 .15em .24em #16655599,0 0 .6em #66ffd6}
@@ -59,3 +59,81 @@ time{font-size:clamp(58px,10svh,88px);line-height:1.12;font-weight:850;font-vari
 @media(max-width:500px){h1{font-size:21px;gap:6px}#sound span{display:none}.timer{gap:14px}.device{font-size:min(2.23vw,1.2svh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 main{overflow-x:clip}
+
+[hidden]{display:none!important}
+:root{--accent:#6842d6;--paper:#fbf9ff;--field:#eee9fb;--muted:#605480;--surface:#ffffffa8}
+:root.dark{color-scheme:dark;--accent:#baabff;--paper:#28243e;--field:#3b3557;--muted:#d5cdef;--surface:#37314e}
+.dark body{color:#faf7ff;background:radial-gradient(ellipse at 50% 34%,#352e50,#1c192d 75%)}
+.dark .timer button,.dark #reset{background:var(--surface)}
+.dark .timer button:hover:not(:disabled),.dark #reset:hover{background:#494068}
+.dark #demo,.dark #status{color:var(--muted)}
+.dark h1 svg,.dark #demo:hover{color:var(--accent)}
+.dark ::selection{background:#6242b7}
+.dark #start{background:#754ce4}
+.dark #start:hover{background:#653bc9}
+#sound{margin-left:auto}
+#options,#settings button{width:44px;height:44px;border-radius:50%}
+#options{margin-left:clamp(8px,2vw,24px);background:var(--surface)}
+#options:hover,#settings button:hover{background:var(--field)}
+#settings{position:fixed;inset:calc(clamp(16px,3vh,36px) + 54px) 5vw auto auto;margin:0;
+ width:min(360px,90vw);max-height:calc(100dvh - 106px);overflow:auto;overscroll-behavior:contain;
+ padding:14px 22px 20px;background:var(--paper);color:inherit;border:none;border-radius:22px;
+ box-shadow:0 12px 50px #21154d38;font-size:15px}
+#settings:popover-open{animation:unfold .2s ease-out;transform-origin:top right}
+@keyframes unfold{from{opacity:0;transform:translateY(-7px) scale(.98)}}
+.row,.durations,#settings [role=group],#cycle{display:flex;align-items:center;justify-content:space-between}
+.row{min-height:46px;gap:6px}
+#settings h2,#settings h3,#settings p{margin:0}
+#settings h2{font-size:21px;font-weight:900}
+#settings h3{font-size:17px;font-weight:900;border-top:1px solid var(--field);margin:9px 0 5px;padding-top:14px}
+#settings p{font-size:14px;color:var(--muted);line-height:1.4}
+#settings #saved{margin-top:10px;font-size:13px}
+input{font:inherit;color:inherit;background:var(--field);border:0;border-radius:10px;padding:8px 10px;width:100%;height:40px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.durations{gap:9px;margin:12px 0 8px;font-size:14px}
+.durations label{flex:1;min-width:0}
+.durations input{margin-top:4px;font-size:16px}
+#nickname{width:58%;font-size:16px}
+#nickname::placeholder{color:var(--muted)}
+input[type=checkbox]{appearance:none;cursor:pointer;width:38px;height:22px;margin:0;padding:3px;border-radius:16px;background:#88819e}
+input[type=checkbox]:before{display:block;content:'';width:16px;height:16px;background:white;border-radius:50%}
+input:checked{background:#6842d6}
+input:checked:before{transform:translateX(16px)}
+#settings button.swatch{width:40px;height:40px}
+.swatch:before{content:'';width:25px;height:25px;border-radius:50%;background:var(--sample);box-shadow:inset 0 0 0 1px #29244233}
+.swatch[aria-pressed=true]:before{outline:2px solid var(--accent);outline-offset:3px}
+#cycle{gap:7px;margin:10px 0 0}
+#cycle i{width:8px;height:8px;border-radius:8px;background:color-mix(in srgb,var(--accent) 23%,transparent)}
+#cycle .complete{background:var(--accent)}
+#cycle .current{outline:2px solid var(--accent);outline-offset:1px}
+#skip{margin-top:14px;min-height:44px;color:var(--muted)}
+#skip:hover{text-decoration:underline}
+#status{max-width:95vw;text-align:center;overflow-wrap:anywhere}
+.antenna,.screen{font-size:inherit}
+.antenna:after,#pet:after{content:'';position:absolute;inset:-1em}
+#pet{position:relative}
+.antenna:active:not(:disabled){transform:rotate(22deg)}
+.screen{width:100%;cursor:grab}
+.screen:active:not(:disabled){transform:none;cursor:grabbing}
+#face path:not(.cheeks),#face circle{display:none}
+[data-mood=idle] #face .idle,[data-mood=focus] #face .focus,[data-mood=happy] #face .happy,
+[data-mood=love] #face .love,[data-mood=sleep] #face .sleep,[data-mood=tired] #face .tired,
+[data-mood=surprise] #face .surprise circle,[data-mood=surprise] #face circle.surprise{display:block}
+[data-mood=focus] .cheeks{display:none}
+#eyes .love{fill:#ff99ad;stroke:none}
+#eyes .surprise{stroke-width:10}
+#eyes .sleep,#eyes .tired{stroke-width:12}
+[data-mood=sleep] #eyes{animation:none}
+[data-mood=sleep] #face{animation:breathe 3.8s ease-in-out infinite}
+[data-mood=sleep] .led{animation:pulse 3.8s ease-in-out infinite}
+[data-mood=happy] .device{animation:hop .55s ease-out}
+[data-mood=surprise] .antenna{animation:wiggle .4s ease-out}
+@keyframes breathe{50%{transform:translateY(6px)}}
+@keyframes pulse{50%{opacity:.42}}
+@keyframes hop{35%{transform:translateY(-10px) rotate(-2deg)}70%{transform:translateY(2px)}}
+@keyframes wiggle{33%{transform:rotate(27deg)}66%{transform:rotate(7deg)}}
+.spark{display:none;stroke-width:6;stroke:#ffda86}
+[data-mood=happy] .spark{display:block;animation:twinkle .85s ease-in-out 2}
+@keyframes twinkle{50%{opacity:.3;transform:translateY(-5px)}}
+@media(max-width:900px){#settings::backdrop{background:#251b4826}}
+@media(max-width:370px){#settings{padding-inline:14px}.durations{font-size:13px}#settings button.swatch{width:35px}h1{font-size:18px}}
