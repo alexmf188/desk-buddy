@@ -5,8 +5,36 @@
 <title>Desk Buddy · Temporizador de concentración</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="buddy.js"></script>
+<script defer src="productivity.js"></script>
 <header>
 <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="6" width="38" height="29" rx="11" fill="currentColor"/><path stroke="white" stroke-linecap="round" stroke-width="4" d="M14 17v6m12-6v6"/></svg>Desk Buddy</h1>
+<div class="tools">
+  <button popovertarget="tasks" aria-label="Tareas" title="Tareas"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 4-5m-6 13 2 2 4-5m4-7h8m-8 10h8"/></svg><span>Tareas</span></button>
+  <button popovertarget="stats" aria-label="Estadísticas" title="Estadísticas"><svg viewBox="0 0 24 24"><path d="M5 20v-7m7 7V4m7 16V9" stroke-width="3"/></svg><span>Estadísticas</span></button>
+</div>
+<section popover id="tasks" aria-labelledby="taskTitle">
+  <div class="row"><h2 id="taskTitle">Tareas</h2>
+    <button popovertarget="tasks" popovertargetaction="hide" aria-label="Cerrar tareas"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <form id="addTask">
+    <input id="taskName" aria-label="Nueva tarea" placeholder="¿En qué vas a trabajar?" maxlength="100" required autocomplete="off">
+    <button aria-label="Añadir tarea" title="Añadir tarea"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </form>
+  <p id="taskHint"></p>
+  <ul id="taskList"></ul>
+  <div class="row" id="undoRow" hidden><span>Tarea eliminada</span><button id="undo">Deshacer</button></div>
+</section>
+<section popover id="stats" aria-labelledby="statsTitle">
+  <div class="row"><h2 id="statsTitle">Estadísticas</h2>
+    <button popovertarget="stats" popovertargetaction="hide" aria-label="Cerrar estadísticas"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <h3>Hoy</h3>
+  <div class="row"><strong id="todayTime"></strong><span id="todaySessions"></span></div>
+  <h3>Últimos 7 días</h3>
+  <div class="row"><strong id="weekTime"></strong><span id="weekSessions"></span></div>
+  <div id="chart" aria-label="Minutos de concentración por día" role="list"></div>
+  <p>Solo cuentan las sesiones de concentración completas. Los descansos y las pruebas rápidas quedan fuera.</p>
+</section>
 <button id="sound" aria-label="Sonido" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>Sonido</span><i></i></button>
 <button id="options" popovertarget="settings" aria-label="Configuración" title="Configuración">
   <svg viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
@@ -16,6 +44,8 @@
     <button popovertarget="settings" popovertargetaction="hide" aria-label="Cerrar configuración"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   </div>
   <label class="row">Modo oscuro<input type="checkbox" role="switch" id="dark"></label>
+  <label class="row">Notificaciones<input type="checkbox" role="switch" id="alerts" aria-describedby="alertHint"></label>
+  <p id="alertHint" role="status"></p>
   <h3>Pomodoro</h3>
   <p>Un descanso largo cada cuatro sesiones.</p>
   <div class="durations">
@@ -64,6 +94,7 @@
 </div></div>
 <div id="status" role="status">Listo para empezar</div>
 <div id="cycle" role="img"><i></i><i></i><i></i><i></i></div>
+<button id="currentTask" popovertarget="tasks" hidden></button>
 <div class="timer">
 <button id="minus" aria-label="Restar un minuto"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
 <time role="timer">25:00</time>

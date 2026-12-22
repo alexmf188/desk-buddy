@@ -12,7 +12,7 @@ const palettes = {
   shellColor: {Marfil:'#f7f2ef', Lavanda:'#c7b5fb', Menta:'#a6e2d3', Melocotón:'#ffc4a4'},
   eyeColor: {Menta:'#92ffed', Celeste:'#86cdff', Rosa:'#ffacd8', Ámbar:'#ffda86'}
 };
-const defaults = {work:25, short:5, long:15, auto:true, dark:false, sound:false,
+const defaults = {work:25, short:5, long:15, auto:true, dark:false, sound:false, alerts:false,
   nickname:'', shellColor:'Marfil', eyeColor:'Menta'};
 let prefs = {...defaults};
 let timer = {phase:'work', state:'idle', remaining:1500000, deadline:0, completed:0};
@@ -24,7 +24,7 @@ const buddy = () => prefs.nickname.trim() || 'Buddy';
 
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({prefs,timer}));
+    localStorage.setItem(storageKey, JSON.stringify({prefs,timer,activity}));
   } catch {
     get('saved').textContent = 'El navegador no permite guardar los cambios.';
   }
@@ -34,6 +34,7 @@ function restore() {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey));
     if (!data) return;
+    restoreActivity(data.activity);
     for (const [key,value] of Object.entries(defaults)) {
       const candidate = data.prefs?.[key];
       if (typeof candidate !== typeof value) continue;
@@ -111,6 +112,7 @@ function update() {
   reaction = null;
   clearTimeout(reactionTimeout);
   render();
+  renderActivity();
   save();
 }
 
@@ -120,6 +122,10 @@ function reset() {
 }
 
 function begin(phase, duration) {
+  if (phase === 'work' && timer.state !== 'paused') {
+    timer.minutes = duration/60000;
+    timer.taskId = activity.selected;
+  }
   Object.assign(timer, {phase, state:'running', remaining:duration, deadline:Date.now()+duration});
   update();
   chime([523]);
@@ -135,7 +141,9 @@ function tick() {
     return;
   }
   // Anchor the break to the original deadline, even after a suspended tab.
-  if (timer.phase === 'work') {
+  const finished = timer.phase;
+  if (finished === 'work') {
+    recordSession(timer.deadline);
     timer.completed++;
     timer.phase = timer.completed % 4 ? 'short' : 'long';
     timer.remaining = prefs[timer.phase]*60000;
@@ -150,6 +158,7 @@ function tick() {
     timer.state = 'done';
   }
   update();
+  if (finished !== 'demo') notifyPhase(finished);
   if (resting()) {
     react('happy',1800);
     if (timer.state === 'running') get('status').textContent = timer.phase === 'long'
@@ -266,7 +275,7 @@ get('screen').onclick = () => { react('love'); chime([659,784]); };
 
 let previous, nextSurprise = 0;
 document.addEventListener('pointermove', e => {
-  if (reduced.matches || get('settings').matches(':popover-open') || main.dataset.mood === 'sleep') return;
+  if (reduced.matches || document.querySelector(':popover-open') || main.dataset.mood === 'sleep') return;
   const box = get('screen').getBoundingClientRect();
   const dx = e.clientX - box.left - box.width/2;
   const dy = e.clientY - box.top - box.height/2;
@@ -283,7 +292,3 @@ document.addEventListener('pointermove', e => {
 });
 document.documentElement.onpointerleave = () => { face.style.transform = ''; previous = null; };
 reduced.onchange = () => face.style.transform = '';
-restore();
-configure();
-tick();
-render();

@@ -17,6 +17,12 @@ Pulsa **Prueba rápida** para ver un ciclo de diez segundos sin alterar el progr
 - Activa el modo oscuro, elige el color de la carcasa y de los ojos y ponle nombre a tu compañero. Toca la pantalla, la antena o el botón naranja para descubrir sus reacciones.
 - Los ajustes y el progreso se guardan en este navegador mediante localStorage. La cuenta atrás continúa al cerrar la pestaña, salvo si la dejas en pausa. Los avisos de sonido requieren que la página esté abierta y que el navegador permita reproducir audio.
 
+## Tareas, estadísticas y notificaciones · v1.3
+
+- **Tareas** permite añadir, seleccionar, completar, reabrir y eliminar tareas. La primera se selecciona automáticamente. Pulsa de nuevo la tarea seleccionada si prefieres trabajar sin asignar el tiempo. Al empezar una sesión se fija su tarea hasta que termines o reinicies.
+- **Estadísticas** muestra el tiempo de concentración y las sesiones de hoy y de los últimos siete días. Cada bloque completo se suma al día local en el que termina. Los descansos, las pruebas rápidas y los bloques cancelados no suman minutos. El historial comienza con la v1.3 y se guarda en el navegador.
+- En **Configuración → Notificaciones** puedes activar avisos del sistema para el final de una sesión o un descanso. Necesitas un navegador compatible, permiso para mostrar avisos y la página abierta. Usa la demo HTTPS para probarlos.
+
 ## Ejecución local
 
 Descarga el repositorio y abre `index.html` en un navegador moderno. La demo funciona sin instalar dependencias, sin conexión a internet y sin una placa física.
